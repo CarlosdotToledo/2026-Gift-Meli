@@ -128,7 +128,7 @@ if True:
 
             st.subheader("🎉 Surprise! 🎉 Melissas Little christmas book will be available for you to read very soon!")
 
-            Meli_2026_book = Image.open("Meli-book-2026.png").convert("RGBA")
+            Meli_2026_book = Image.open("2026-2027GIFT/Meli-book-2026.png").convert("RGBA")
             new_data = [(255, 255, 255, 0) if r > 240 and g > 240 and b > 240 else (r, g, b, a) for r, g, b, a in Meli_2026_book.getdata()]
             Meli_2026_book.putdata(new_data)
             st.image(Meli_2026_book, width='stretch')

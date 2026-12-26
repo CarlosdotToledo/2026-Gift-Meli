@@ -189,7 +189,8 @@ if True:
 else:
     st.title("It's not quite Christmas yet! come back tomarrow my love")
 
-    gift = Image.open((BASE_DIR / "gift.png").convert("RGBA"))
+    gift = Image.open(BASE_DIR / "gift.png").convert("RGBA")
+
     # Turn any near-white pixel transparent
     new_data = [(255, 255, 255, 0) if r > 240 and g > 240 and b > 240 else (r, g, b, a) for r, g, b, a in gift.getdata()]
     gift.putdata(new_data)
