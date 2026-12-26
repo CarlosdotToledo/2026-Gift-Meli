@@ -7,6 +7,11 @@ import base64
 import time
 import streamlit.components.v1 as components
 
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+
+
 
 #if datetime.datetime.now().month == 12 and datetime.datetime.now().day >= 25:
 if True:
@@ -26,7 +31,8 @@ if True:
         st.subheader("Seems like this gift is for you!", text_alignment="center",)
 
 
-    def play_sound(file_path):
+    def play_sound(BASE_DIR, file_name):
+        file_path = BASE_DIR / file_name
         with open(file_path, "rb") as f:
             data = base64.b64encode(f.read()).decode()
 
@@ -78,26 +84,26 @@ if True:
     with col2:
 
         if st.session_state.clicks == 0:###edit stuff here ##Full BOX
-            gift = Image.open("gift.png").convert("RGBA")
+            gift = Image.open(BASE_DIR / "gift.png").convert("RGBA")
             # Turn any near-white pixel transparent
             new_data = [(255, 255, 255, 0) if r > 240 and g > 240 and b > 240 else (r, g, b, a) for r, g, b, a in gift.getdata()]
             gift.putdata(new_data)
             st.image(gift, width='stretch')
 
         elif st.session_state.clicks == 1: #it sparkles
-            gift_sparkle = Image.open("gift_sparkle.png").convert("RGBA")
+            gift_sparkle = Image.open(BASE_DIR / "gift_sparkle.png").convert("RGBA")
             new_data = [(255, 255, 255, 0) if r > 240 and g > 240 and b > 240 else (r, g, b, a) for r, g, b, a in gift_sparkle.getdata()]
             gift_sparkle.putdata(new_data)
             st.image(gift_sparkle, width='stretch')
 
         elif st.session_state.clicks == 2: #open halfway
-            gift_half = Image.open("gift_half.png").convert("RGBA")
+            gift_half = Image.open(BASE_DIR / "gift_half.png").convert("RGBA")
             new_data = [(255, 255, 255, 0) if r > 240 and g > 240 and b > 240 else (r, g, b, a) for r, g, b, a in gift_half.getdata()]
             gift_half.putdata(new_data)
             st.image(gift_half, width='stretch')
 
         elif st.session_state.clicks == 3: #open fully
-            gift_open = Image.open("gift_open.png").convert("RGBA")
+            gift_open = Image.open(BASE_DIR / "gift_open.png").convert("RGBA")
             new_data = [(255, 255, 255, 0) if r > 240 and g > 240 and b > 240 else (r, g, b, a) for r, g, b, a in gift_open.getdata()]
             gift_open.putdata(new_data)
             st.image(gift_open, width='stretch')
@@ -112,7 +118,7 @@ if True:
 
             st.write("A little note from me to you: Merry Christmas my love! I hope this gift brings a smile to your face. You mean the world to me. Enjoy your surprise!")
 
-            scroll = Image.open("meli-scroll-2026.png").convert("RGBA")
+            scroll = Image.open(BASE_DIR / "meli-scroll-2026.png").convert("RGBA")
             new_data = [(255, 255, 255, 0) if r > 240 and g > 240 and b > 240 else (r, g, b, a) for r, g, b, a in scroll.getdata()]
             scroll.putdata(new_data)
             st.image(scroll, width='stretch')
@@ -128,7 +134,7 @@ if True:
 
             st.subheader("🎉 Surprise! 🎉 Melissas Little christmas book will be available for you to read very soon!")
 
-            Meli_2026_book = Image.open("Meli-book-2026.png").convert("RGBA")
+            Meli_2026_book = Image.open(BASE_DIR / "Meli-book-2026.png").convert("RGBA")
             new_data = [(255, 255, 255, 0) if r > 240 and g > 240 and b > 240 else (r, g, b, a) for r, g, b, a in Meli_2026_book.getdata()]
             Meli_2026_book.putdata(new_data)
             st.image(Meli_2026_book, width='stretch')
@@ -180,7 +186,7 @@ if True:
 else:
     st.title("It's not quite Christmas yet! come back tomarrow my love")
 
-    gift = Image.open("gift.png").convert("RGBA")
+    gift = Image.open((BASE_DIR / "gift.png").convert("RGBA"))
     # Turn any near-white pixel transparent
     new_data = [(255, 255, 255, 0) if r > 240 and g > 240 and b > 240 else (r, g, b, a) for r, g, b, a in gift.getdata()]
     gift.putdata(new_data)
