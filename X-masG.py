@@ -8,8 +8,8 @@ import time
 import streamlit.components.v1 as components
 
 
-if datetime.datetime.now().month == 12 and datetime.datetime.now().day >= 25:
-
+#if datetime.datetime.now().month == 12 and datetime.datetime.now().day >= 25:
+if True:
     if "clicks" not in st.session_state:
         st.session_state.clicks = 0
 
