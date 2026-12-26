@@ -31,12 +31,15 @@ if True:
         st.subheader("Seems like this gift is for you!", text_alignment="center",)
 
 
-    def play_sound(BASE_DIR, file_name):
+    #def play_sound(BASE_DIR, file_name):
+        #file_path = BASE_DIR / file_name
+       # with open(file_path, "rb") as f:
+           # data = base64.b64encode(f.read()).decode()
+    def play_sound(file_name):
         file_path = BASE_DIR / file_name
         with open(file_path, "rb") as f:
             data = base64.b64encode(f.read()).decode()
-
-        components.html(
+            components.html(
             f"""
             <audio id="gift_sound" autoplay preload="auto">
                 <source src="data:audio/wav;base64,{data}" type="audio/wav">
